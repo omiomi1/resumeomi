@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmkaResumeMaker 🚀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen fade-in">
+        <h1 class="welcome-heading">Welcome to OmkaResumeMaker 🚀</h1>
+        <p class="welcome-text">Answer a few questions and we’ll build your perfect resume instantly.</p>
+        <button id="start-button" class="btn btn-primary btn-animate">Start Building Your Resume</button>
+    </div>
+
+    <!-- Main Application Area -->
+    <div id="app-container" class="app-container hidden fade-in-up">
+        <div class="app-sidebar">
+            <h2 class="app-title">OmkaResumeMaker</h2>
+            <nav class="form-navigation">
+                <div class="nav-item active" data-section="personal-info">Personal Info</div>
+                <div class="nav-item" data-section="education">Education</div>
+                <div class="nav-item" data-section="skills">Skills</div>
+                <div class="nav-item" data-section="experience">Experience</div>
+                <div class="nav-item" data-section="projects">Projects</div>
+                <div class="nav-item" data-section="custom">Custom Section</div>
+            </nav>
+            <div class="actions">
+                <button id="download-pdf" class="btn btn-secondary btn-full btn-animate">Download PDF</button>
+                <button id="share-link" class="btn btn-secondary btn-full btn-animate">Share Link</button>
+            </div>
+        </div>
+
+        <div class="app-main-content">
+            <!-- Form Sections -->
+            <div id="form-sections" class="form-sections">
+                <!-- Personal Info -->
+                <section id="personal-info" class="form-section active">
+                    <h2 class="section-title">Personal Information</h2>
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="contact">Contact Number</label>
+                        <input type="tel" id="contact" name="contact" placeholder="+1234567890">
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john.doe@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="linkedin">LinkedIn Profile (URL)</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                    </div>
+                    <div class="input-group">
+                        <label for="github">GitHub Profile (URL)</label>
+                        <input type="url" id="github" name="github" placeholder="https://github.com/johndoe">
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary next-btn">Next</button>
+                    </div>
+                </section>
+
+                <!-- Education -->
+                <section id="education" class="form-section">
+                    <h2 class="section-title">Education</h2>
+                    <div id="education-entries">
+                        <div class="education-entry">
+                            <div class="input-group">
+                                <label for="degree-0">Degree/Course</label>
+                                <input type="text" id="degree-0" name="degree" placeholder="Bachelor of Science in Computer Science">
+                            </div>
+                            <div class="input-group">
+                                <label for="university-0">University/Institution</label>
+                                <input type="text" id="university-0" name="university" placeholder="University of Example">
+                            </div>
+                            <div class="input-group input-group-inline">
+                                <div class="input-group-half">
+                                    <label for="edu-start-year-0">Start Year</label>
+                                    <input type="number" id="edu-start-year-0" name="edu-start-year" placeholder="2018">
+                                </div>
+                                <div class="input-group-half">
+                                    <label for="edu-end-year-0">End Year (or Expected)</label>
+                                    <input type="number" id="edu-end-year-0" name="edu-end-year" placeholder="2022">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="edu-achievements-0">Achievements (comma-separated)</label>
+                                <input type="text" id="edu-achievements-0" name="edu-achievements" placeholder="Dean's List, Magna Cum Laude">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary add-btn" data-section="education">Add Another Education</button>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary prev-btn">Previous</button>
+                        <button class="btn btn-primary next-btn">Next</button>
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section id="skills" class="form-section">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="input-group">
+                        <label for="skill-input">Add a skill</label>
+                        <div class="skill-input-container">
+                            <input type="text" id="skill-input" placeholder="e.g., JavaScript">
+                            <button id="add-skill-btn" class="btn btn-primary btn-icon">+</button>
+                        </div>
+                    </div>
+                    <div id="skill-tags" class="skill-tags-container">
+                        <!-- Skill tags will be appended here -->
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary prev-btn">Previous</button>
+                        <button class="btn btn-primary next-btn">Next</button>
+                    </div>
+                </section>
+
+                <!-- Experience -->
+                <section id="experience" class="form-section">
+                    <h2 class="section-title">Experience</h2>
+                    <div id="experience-entries">
+                        <div class="experience-entry">
+                            <div class="input-group">
+                                <label for="job-title-0">Job Title</label>
+                                <input type="text" id="job-title-0" name="job-title" placeholder="Software Engineer">
+                            </div>
+                            <div class="input-group">
+                                <label for="company-0">Company</label>
+                                <input type="text" id="company-0" name="company" placeholder="Tech Solutions Inc.">
+                            </div>
+                            <div class="input-group input-group-inline">
+                                <div class="input-group-half">
+                                    <label for="exp-start-date-0">Start Date</label>
+                                    <input type="month" id="exp-start-date-0" name="exp-start-date">
+                                </div>
+                                <div class="input-group-half">
+                                    <label for="exp-end-date-0">End Date (or Present)</label>
+                                    <input type="month" id="exp-end-date-0" name="exp-end-date">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="exp-description-0">Description (bullet points)</label>
+                                <textarea id="exp-description-0" name="exp-description" rows="4" placeholder="- Developed responsive web applications...&#10;- Collaborated with cross-functional teams..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary add-btn" data-section="experience">Add Another Experience</button>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary prev-btn">Previous</button>
+                        <button class="btn btn-primary next-btn">Next</button>
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section id="projects" class="form-section">
+                    <h2 class="section-title">Projects</h2>
+                    <div id="project-entries">
+                        <div class="project-entry">
+                            <div class="input-group">
+                                <label for="project-title-0">Project Title</label>
+                                <input type="text" id="project-title-0" name="project-title" placeholder="E-commerce Platform">
+                            </div>
+                            <div class="input-group">
+                                <label for="tech-stack-0">Technologies Used (comma-separated)</label>
+                                <input type="text" id="tech-stack-0" name="tech-stack" placeholder="React, Node.js, MongoDB">
+                            </div>
+                            <div class="input-group">
+                                <label for="project-description-0">Description</label>
+                                <textarea id="project-description-0" name="project-description" rows="3" placeholder="- Designed and implemented user authentication...&#10;- Optimized database queries for performance..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="project-link-0">Project Link (Optional)</label>
+                                <input type="url" id="project-link-0" name="project-link" placeholder="https://github.com/your/project">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary add-btn" data-section="projects">Add Another Project</button>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary prev-btn">Previous</button>
+                        <button class="btn btn-primary next-btn">Next</button>
+                    </div>
+                </section>
+
+                <!-- Custom Section -->
+                <section id="custom" class="form-section">
+                    <h2 class="section-title">Custom Sections (Certifications, Awards, Languages, etc.)</h2>
+                    <div id="custom-entries">
+                        <div class="custom-entry">
+                            <div class="input-group">
+                                <label for="custom-title-0">Section Title (e.g., Certifications)</label>
+                                <input type="text" id="custom-title-0" name="custom-title" placeholder="Certifications">
+                            </div>
+                            <div class="input-group">
+                                <label for="custom-content-0">Content (comma-separated or bullet points)</label>
+                                <textarea id="custom-content-0" name="custom-content" rows="4" placeholder="AWS Certified Developer - Associate&#10;Google Project Management Certificate"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary add-btn" data-section="custom">Add Another Custom Section</button>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary prev-btn">Previous</button>
+                        <button class="btn btn-primary next-btn">Finish</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Resume Live Preview -->
+            <div class="resume-preview-container">
+                <div id="resume-preview" class="resume-preview card">
+                    <!-- Resume content will be rendered here by JavaScript -->
+                    <div class="preview-placeholder">
+                        <span class="placeholder-icon">📄</span>
+                        <p>Your resume will appear here in real-time as you type.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

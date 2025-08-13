@@ -1,0 +1,773 @@
+:root {
+    --primary-color: #4CAF50; /* Fresh Green */
+    --primary-color-dark: #388E3C;
+    --primary-color-light: #81C784;
+    --text-color: #333;
+    --text-color-light: #666;
+    --bg-color: #f7f9fc;
+    --card-bg: #fff;
+    --border-color: #e0e0e0;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --border-radius-soft: 8px;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top initially */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Hidden Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Welcome Screen */
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, var(--bg-color), #eff3f7);
+    width: 100%;
+}
+
+.welcome-heading {
+    font-size: 3.5rem;
+    color: var(--primary-color-dark);
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.welcome-text {
+    font-size: 1.4rem;
+    color: var(--text-color-light);
+    max-width: 600px;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--border-radius-soft);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-light);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-color-dark);
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #f0f2f5;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #e2e6eb;
+    box-shadow: var(--shadow-light);
+    transform: translateY(-1px);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-icon {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 1.5rem;
+    border-radius: 50%;
+}
+
+.btn-animate {
+    animation: fadeInUp 0.8s ease-out forwards;
+    animation-delay: 0.2s; /* Slight delay for button */
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 90vh;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-soft);
+    box-shadow: var(--shadow-medium);
+    margin: var(--spacing-xl) auto;
+    overflow: hidden;
+}
+
+/* App Sidebar */
+.app-sidebar {
+    width: 280px;
+    background-color: #fcfdfe;
+    padding: var(--spacing-xl);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.app-title {
+    font-size: 1.8rem;
+    color: var(--primary-color-dark);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 700;
+    text-align: center;
+}
+
+.form-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.nav-item {
+    padding: 12px var(--spacing-md);
+    border-radius: var(--border-radius-soft);
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-color-light);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-item:hover {
+    background-color: #f0f2f5;
+    color: var(--primary-color-dark);
+}
+
+.nav-item.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: var(--shadow-light);
+}
+
+.nav-item.active:hover {
+    background-color: var(--primary-color-dark);
+    color: #fff;
+}
+
+.app-sidebar .actions {
+    margin-top: auto; /* Push buttons to the bottom */
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Main Content Area */
+.app-main-content {
+    flex-grow: 1;
+    display: flex;
+    padding: var(--spacing-xl);
+    gap: var(--spacing-xl);
+}
+
+/* Form Sections */
+.form-sections {
+    flex: 2;
+    padding-right: var(--spacing-lg);
+    overflow-y: auto;
+    max-height: calc(90vh - (2 * var(--spacing-xl))); /* Adjust height to fit container */
+    padding-bottom: var(--spacing-xl); /* Ensure scrollable content has padding at bottom */
+}
+
+.form-section {
+    display: none;
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-soft);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-light);
+    margin-bottom: var(--spacing-lg);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.form-section.active {
+    display: block;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: var(--primary-color-dark);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color-light);
+    padding-bottom: var(--spacing-sm);
+}
+
+.input-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-color-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="tel"],
+.input-group input[type="url"],
+.input-group input[type="number"],
+.input-group input[type="month"],
+.input-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-soft);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.input-group-inline {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.input-group-inline .input-group-half {
+    flex: 1;
+}
+
+.add-btn {
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--spacing-md);
+}
+
+.form-actions .btn {
+    min-width: 120px;
+}
+
+/* Dynamic Entries (Education, Experience, Projects, Custom) */
+.education-entry, .experience-entry, .project-entry, .custom-entry {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-soft);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    background-color: #fdfdfd;
+    position: relative;
+}
+
+.remove-btn {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.remove-btn:hover {
+    background: #ff4747;
+}
+
+/* Skills */
+.skill-input-container {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.skill-input-container input {
+    flex-grow: 1;
+}
+
+.skill-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    min-height: 40px; /* Ensure space even with no tags */
+}
+
+.skill-tag {
+    background-color: var(--primary-color-light);
+    color: var(--primary-color-dark);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.skill-tag:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.skill-tag .remove-tag {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.8;
+}
+
+.skill-tag:hover .remove-tag {
+    opacity: 1;
+}
+
+/* Resume Preview */
+.resume-preview-container {
+    flex: 3;
+    padding-left: var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align preview to top */
+}
+
+.resume-preview {
+    width: 100%;
+    max-width: 700px; /* A typical resume width */
+    min-height: 800px; /* A typical resume height for A4 */
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius-soft);
+    box-shadow: var(--shadow-medium);
+    padding: var(--spacing-xl);
+    line-height: 1.4;
+    font-size: 0.95rem;
+    overflow-y: auto; /* Enable scrolling for long resumes */
+    color: #333;
+    transition: all 0.3s ease-out;
+}
+
+.preview-placeholder {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-color-light);
+    font-size: 1.2rem;
+    margin-top: 100px;
+}
+
+.placeholder-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: var(--spacing-md);
+    color: var(--primary-color-light);
+}
+
+.resume-preview h2 {
+    font-size: 1.6rem;
+    color: var(--primary-color-dark);
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+    border-bottom: 1px solid var(--primary-color-light);
+    padding-bottom: var(--spacing-sm);
+}
+
+.resume-preview h3 {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+.resume-preview p, .resume-preview ul {
+    margin-bottom: var(--spacing-sm);
+}
+
+.resume-preview ul {
+    list-style-type: none;
+    padding-left: var(--spacing-md);
+}
+
+.resume-preview ul li {
+    margin-bottom: var(--spacing-xs);
+    position: relative;
+}
+
+.resume-preview ul li::before {
+    content: '•';
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.resume-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.resume-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color-dark);
+    line-height: 1.2;
+}
+
+.resume-contact-info {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    margin-top: var(--spacing-sm);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.resume-contact-info a {
+    color: var(--primary-color-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.resume-contact-info a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.resume-section {
+    margin-bottom: var(--spacing-md);
+}
+
+.resume-section h2 {
+    margin-top: var(--spacing-md); /* Override global h2 for specific sections */
+    margin-bottom: var(--spacing-xs);
+}
+
+.resume-education-item,
+.resume-experience-item,
+.resume-project-item,
+.resume-custom-item {
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px dotted var(--border-color);
+}
+
+.resume-education-item:last-child,
+.resume-experience-item:last-child,
+.resume-project-item:last-child,
+.resume-custom-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.resume-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.resume-details span:first-child {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.resume-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+}
+
+.resume-skill-tag {
+    background-color: var(--primary-color-light);
+    color: var(--primary-color-dark);
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.resume-project-link {
+    display: block;
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+    color: var(--primary-color-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.resume-project-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column;
+        margin: var(--spacing-md) auto;
+        min-height: auto;
+    }
+
+    .app-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: var(--spacing-md);
+    }
+
+    .form-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .nav-item {
+        flex-grow: 1;
+        text-align: center;
+    }
+
+    .app-main-content {
+        flex-direction: column;
+        padding: var(--spacing-md);
+        gap: var(--spacing-md);
+    }
+
+    .form-sections {
+        width: 100%;
+        padding-right: 0;
+        max-height: none;
+        overflow-y: visible;
+        padding-bottom: 0;
+    }
+
+    .resume-preview-container {
+        width: 100%;
+        padding-left: 0;
+    }
+
+    .resume-preview {
+        min-height: 500px;
+        max-height: 80vh; /* Allow scrolling on smaller screens */
+    }
+
+    .welcome-heading {
+        font-size: 2.5rem;
+    }
+
+    .welcome-text {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-heading {
+        font-size: 2rem;
+    }
+    .welcome-text {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .input-group-inline {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .app-sidebar .actions {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    .app-sidebar .actions .btn {
+        flex: 1;
+    }
+
+    .resume-name {
+        font-size: 2rem;
+    }
+
+    .resume-contact-info {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-screen {
+        padding: var(--spacing-md);
+    }
+    .welcome-heading {
+        font-size: 1.8rem;
+    }
+    .welcome-text {
+        font-size: 0.9rem;
+    }
+
+    .app-container {
+        border-radius: 0; /* Full width on very small screens */
+        box-shadow: none;
+        margin: 0;
+    }
+
+    .app-sidebar {
+        padding: var(--spacing-md);
+    }
+
+    .app-title {
+        font-size: 1.5rem;
+    }
+
+    .form-navigation {
+        padding: 0;
+    }
+
+    .nav-item {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+
+    .app-main-content {
+        padding: var(--spacing-sm);
+    }
+
+    .form-section {
+        padding: var(--spacing-md);
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .input-group label {
+        font-size: 0.85rem;
+    }
+    .input-group input, .input-group textarea {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .resume-preview {
+        padding: var(--spacing-md);
+        font-size: 0.85rem;
+        min-height: 400px;
+    }
+
+    .resume-preview h2 {
+        font-size: 1.4rem;
+    }
+
+    .resume-preview h3 {
+        font-size: 1.1rem;
+    }
+
+    .resume-name {
+        font-size: 1.8rem;
+    }
+}
